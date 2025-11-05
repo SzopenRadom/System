@@ -30,6 +30,10 @@
     font-family: inherit;
 }
 
+.plastify-app [hidden] {
+    display: none !important;
+}
+
 .plastify-app .app-shell {
     width: min(1600px, 95vw);
     margin: 0 auto;
@@ -58,7 +62,7 @@
     filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.2));
 }
 
-.plastify-app main {
+.plastify-app main:not([hidden]) {
     display: grid;
     grid-template-columns: 320px 1fr;
     gap: 24px;
@@ -400,7 +404,7 @@
 }
 
 @media (max-width: 1024px) {
-    .plastify-app main {
+    .plastify-app main:not([hidden]) {
         grid-template-columns: 1fr;
     }
 }
@@ -414,7 +418,7 @@
         padding: 18px;
     }
 
-    .plastify-app main {
+    .plastify-app main:not([hidden]) {
         padding: 20px;
     }
 }
