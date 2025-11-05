@@ -1,0 +1,1142 @@
+<!-- Plastify panel ofert - wklej całość do bloku "Niestandardowy HTML" w WordPressie -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@300;400;500;600;700;800&display=swap');
+
+.plastify-app {
+    --violet-900: #3a2d7d;
+    --violet-700: #5d4ba1;
+    --violet-500: #6d5bb1;
+    --gray-50: #f8f9fa;
+    --gray-100: #e9ecef;
+    --gray-500: #6c757d;
+    --gray-700: #495057;
+    --success-500: #28a745;
+    --danger-500: #dc3545;
+    font-family: 'Kumbh Sans', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background:
+        linear-gradient(rgba(248, 249, 250, 0.85), rgba(233, 236, 239, 0.88)),
+        url('https://plexiland.nazwa.pl/page/wp-content/uploads/2025/01/Zadaszenie.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    min-height: 100%;
+    padding: clamp(16px, 4vw, 48px);
+    box-sizing: border-box;
+}
+
+.plastify-app * {
+    box-sizing: border-box;
+    font-family: inherit;
+}
+
+.plastify-app .app-shell {
+    width: min(1600px, 95vw);
+    margin: 0 auto;
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 24px;
+    box-shadow: 0 20px 50px rgba(58, 45, 125, 0.2);
+    border: 2px solid rgba(255, 255, 255, 0.65);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    backdrop-filter: blur(12px);
+}
+
+.plastify-app header {
+    background: var(--violet-900);
+    padding: 24px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+.plastify-app header img {
+    max-height: 100px;
+    width: auto;
+    filter: drop-shadow(0 6px 16px rgba(0, 0, 0, 0.2));
+}
+
+.plastify-app main {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 24px;
+    padding: 32px;
+    background: rgba(255, 255, 255, 0.9);
+}
+
+.plastify-app .panel,
+.plastify-app .content {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    border: 1px solid rgba(233, 236, 239, 0.9);
+    box-shadow: 0 15px 30px rgba(58, 45, 125, 0.12);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.plastify-app .panel h2,
+.plastify-app .content h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: var(--violet-900);
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.plastify-app .login-card {
+    max-width: 420px;
+    margin: auto;
+    background: rgba(255, 255, 255, 0.96);
+    border-radius: 22px;
+    padding: 32px;
+    box-shadow: 0 20px 45px rgba(58, 45, 125, 0.18);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.plastify-app h1,
+.plastify-app h2,
+.plastify-app h3 {
+    font-family: inherit;
+}
+
+.plastify-app h1 {
+    font-size: 2.2rem;
+    color: var(--violet-900);
+    text-align: center;
+    margin: 0;
+    font-weight: 800;
+}
+
+.plastify-app p.subtitle {
+    margin: 0;
+    text-align: center;
+    color: var(--gray-500);
+    font-weight: 500;
+    font-size: 1.05rem;
+}
+
+.plastify-app label {
+    display: block;
+    font-weight: 700;
+    color: var(--violet-900);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+
+.plastify-app input,
+.plastify-app select,
+.plastify-app textarea {
+    width: 100%;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 2px solid var(--gray-100);
+    font-size: 0.95rem;
+    transition: all 0.25s ease;
+    background: white;
+    box-shadow: 0 2px 10px rgba(58, 45, 125, 0.05);
+    resize: vertical;
+}
+
+.plastify-app input:focus,
+.plastify-app select:focus,
+.plastify-app textarea:focus {
+    outline: none;
+    border-color: var(--violet-900);
+    box-shadow: 0 0 0 4px rgba(58, 45, 125, 0.15);
+    transform: translateY(-1px);
+}
+
+.plastify-app button {
+    cursor: pointer;
+    border: none;
+    border-radius: 14px;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 16px 20px;
+    transition: all 0.25s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.plastify-app .btn-primary {
+    background: linear-gradient(135deg, var(--violet-900), var(--violet-700));
+    color: white;
+    box-shadow: 0 12px 30px rgba(58, 45, 125, 0.35);
+}
+
+.plastify-app .btn-secondary {
+    background: rgba(248, 249, 250, 0.95);
+    color: var(--violet-900);
+    border: 2px solid rgba(58, 45, 125, 0.2);
+}
+
+.plastify-app .btn-danger {
+    background: rgba(220, 53, 69, 0.12);
+    color: var(--danger-500);
+    border: 1px solid rgba(220, 53, 69, 0.4);
+}
+
+.plastify-app .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 40px rgba(58, 45, 125, 0.45);
+    background: linear-gradient(135deg, #4a3a8d, var(--violet-500));
+}
+
+.plastify-app .btn-secondary:hover,
+.plastify-app .btn-danger:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(58, 45, 125, 0.15);
+}
+
+.plastify-app .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.plastify-app .row {
+    display: grid;
+    gap: 18px;
+}
+
+.plastify-app .row.two {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.plastify-app .row.three {
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.plastify-app .error {
+    background: rgba(220, 53, 69, 0.12);
+    border: 1px solid rgba(220, 53, 69, 0.4);
+    color: var(--danger-500);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.plastify-app .success {
+    background: rgba(40, 167, 69, 0.12);
+    border: 1px solid rgba(40, 167, 69, 0.3);
+    color: var(--success-500);
+    padding: 12px 14px;
+    border-radius: 10px;
+    font-weight: 600;
+}
+
+.plastify-app .price-highlight {
+    background: linear-gradient(135deg, var(--violet-900), var(--violet-700));
+    color: white;
+    border-radius: 20px;
+    padding: 26px;
+    text-align: center;
+    box-shadow: 0 18px 45px rgba(58, 45, 125, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+}
+
+.plastify-app .price-highlight h3 {
+    margin: 0 0 8px;
+    font-size: 2rem;
+    font-weight: 800;
+}
+
+.plastify-app .price-highlight span {
+    display: block;
+    opacity: 0.9;
+    font-weight: 600;
+    font-size: 1rem;
+}
+
+.plastify-app .loan-info {
+    background: rgba(93, 75, 161, 0.12);
+    border: 1px solid rgba(93, 75, 161, 0.3);
+    border-radius: 16px;
+    padding: 18px;
+    display: grid;
+    gap: 8px;
+    color: var(--violet-900);
+    font-weight: 600;
+}
+
+.plastify-app .offer-card {
+    background: rgba(248, 249, 250, 0.92);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid rgba(233, 236, 239, 0.9);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+    display: grid;
+    gap: 12px;
+}
+
+.plastify-app .offers-list {
+    display: grid;
+    gap: 16px;
+    max-height: 360px;
+    overflow-y: auto;
+    padding-right: 4px;
+}
+
+.plastify-app .offers-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.plastify-app .offers-list::-webkit-scrollbar-thumb {
+    background: rgba(58, 45, 125, 0.35);
+    border-radius: 10px;
+}
+
+.plastify-app .plastify-tabs {
+    display: flex;
+    background: rgba(248, 249, 250, 0.9);
+    border-radius: 14px;
+    padding: 6px;
+    gap: 6px;
+}
+
+.plastify-app .plastify-tab {
+    flex: 1;
+    padding: 12px 16px;
+    border-radius: 10px;
+    text-align: center;
+    font-weight: 700;
+    color: var(--violet-900);
+    transition: background 0.25s ease;
+    background: transparent;
+}
+
+.plastify-app .plastify-tab.active {
+    background: linear-gradient(135deg, var(--violet-900), var(--violet-700));
+    color: white;
+    box-shadow: 0 10px 25px rgba(58, 45, 125, 0.3);
+}
+
+.plastify-app #printable-offer {
+    display: none;
+}
+
+.plastify-app .loan-details {
+    display: grid;
+    gap: 6px;
+    font-size: 0.95rem;
+}
+
+.plastify-app .loan-details span {
+    display: flex;
+    justify-content: space-between;
+    color: var(--gray-700);
+}
+
+.plastify-app .loan-details span strong {
+    color: var(--violet-900);
+}
+
+.plastify-app .empty-state {
+    text-align: center;
+    color: var(--gray-500);
+    font-weight: 600;
+    padding: 40px 0;
+}
+
+.plastify-app .logout {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(248, 249, 250, 0.9);
+    border-radius: 14px;
+    padding: 16px;
+    border: 1px solid rgba(233, 236, 239, 0.9);
+}
+
+.plastify-app .logout span {
+    font-weight: 700;
+    color: var(--gray-700);
+}
+
+.plastify-app .history-item {
+    display: grid;
+    gap: 10px;
+    padding: 16px;
+    border-radius: 14px;
+    background: white;
+    border: 1px solid rgba(233, 236, 239, 0.9);
+    box-shadow: 0 10px 24px rgba(58, 45, 125, 0.08);
+}
+
+.plastify-app .history-item-header {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    align-items: baseline;
+    flex-wrap: wrap;
+}
+
+.plastify-app .history-item h4 {
+    margin: 0;
+    font-size: 1.05rem;
+    color: var(--violet-900);
+}
+
+.plastify-app .history-item small {
+    color: var(--gray-500);
+    font-weight: 600;
+}
+
+.plastify-app .history-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+@media (max-width: 1024px) {
+    .plastify-app main {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 680px) {
+    .plastify-app {
+        padding: 16px;
+    }
+
+    .plastify-app header {
+        padding: 18px;
+    }
+
+    .plastify-app main {
+        padding: 20px;
+    }
+}
+
+@media print {
+    .plastify-app {
+        background: white !important;
+        padding: 0 !important;
+    }
+
+    .plastify-app .app-shell,
+    .plastify-app header,
+    .plastify-app main,
+    .plastify-app .panel,
+    .plastify-app .content {
+        box-shadow: none !important;
+        background: white !important;
+    }
+
+    .plastify-app .no-print {
+        display: none !important;
+    }
+
+    .plastify-app #printable-offer {
+        display: block !important;
+    }
+}
+</style>
+
+<div class="plastify-app">
+    <div class="app-shell">
+        <header class="no-print">
+            <img src="https://plexiland.nazwa.pl/page/wp-content/uploads/2025/01/PlastifyLogoPelne.png" alt="Plastify">
+        </header>
+
+        <div id="auth-view" class="no-print">
+            <div class="login-card">
+                <div>
+                    <h1>Panel ofert Plastify</h1>
+                    <p class="subtitle">Zaloguj się lub załóż konto, aby tworzyć i przechowywać oferty</p>
+                </div>
+                <div class="plastify-tabs">
+                    <button class="plastify-tab active" data-tab="login">Logowanie</button>
+                    <button class="plastify-tab" data-tab="register">Rejestracja</button>
+                </div>
+
+                <form id="login-form" autocomplete="on">
+                    <div class="form-group">
+                        <label for="login-username">Login</label>
+                        <input type="text" id="login-username" required placeholder="Twój login">
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Hasło</label>
+                        <input type="password" id="login-password" required placeholder="••••••••">
+                    </div>
+                    <button type="submit" class="btn-primary">Zaloguj się</button>
+                </form>
+
+                <form id="register-form" autocomplete="off" hidden>
+                    <div class="form-group">
+                        <label for="register-username">Login</label>
+                        <input type="text" id="register-username" required placeholder="Wybierz login">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Hasło</label>
+                        <input type="password" id="register-password" required placeholder="Ustaw hasło">
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password-confirm">Powtórz hasło</label>
+                        <input type="password" id="register-password-confirm" required placeholder="Powtórz hasło">
+                    </div>
+                    <button type="submit" class="btn-primary">Utwórz konto</button>
+                </form>
+
+                <div id="auth-message"></div>
+            </div>
+        </div>
+
+        <main id="app-view" hidden>
+            <aside class="panel no-print">
+                <div class="logout">
+                    <span>Zalogowano jako <strong id="current-user"></strong></span>
+                    <button class="btn-secondary" id="logout-btn">Wyloguj</button>
+                </div>
+
+                <section>
+                    <h2>Historia ofert</h2>
+                    <div id="offers-history" class="offers-list">
+                        <p class="empty-state">Brak zapisanych ofert</p>
+                    </div>
+                </section>
+            </aside>
+
+            <section class="content">
+                <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <h2>Nowa oferta</h2>
+                    <div class="history-actions">
+                        <button class="btn-secondary" id="fill-last">Użyj ostatnich danych</button>
+                        <button class="btn-secondary" id="reset-form">Wyczyść formularz</button>
+                    </div>
+                </div>
+
+                <form id="offer-form" autocomplete="off">
+                    <div class="row two">
+                        <div class="form-group">
+                            <label for="client-name">Imię i nazwisko klienta</label>
+                            <input type="text" id="client-name" required placeholder="Jan Kowalski">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-phone">Numer telefonu</label>
+                            <input type="tel" id="client-phone" required placeholder="+48 123 456 789">
+                        </div>
+                    </div>
+
+                    <div class="row two">
+                        <div class="form-group">
+                            <label for="client-email">Adres e-mail</label>
+                            <input type="email" id="client-email" required placeholder="jan@example.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="client-address">Adres inwestycji</label>
+                            <input type="text" id="client-address" required placeholder="Ul. Przykładowa 1, 00-000 Miasto">
+                        </div>
+                    </div>
+
+                    <div class="row two">
+                        <div class="form-group">
+                            <label for="material">Materiał pokrycia</label>
+                            <select id="material">
+                                <option value="poliweglan">Poliwęglan komorowy</option>
+                                <option value="szklo">Szkło</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="roof-size">Powierzchnia zadaszenia (m²)</label>
+                            <input type="number" id="roof-size" min="0" step="0.1" placeholder="np. 21.5">
+                        </div>
+                    </div>
+
+                    <div class="row three">
+                        <div class="form-group">
+                            <label for="depth">Głębokość (mm)</label>
+                            <select id="depth">
+                                <option value="2000">2000</option>
+                                <option value="2500">2500</option>
+                                <option value="3000">3000</option>
+                                <option value="3500">3500</option>
+                                <option value="4000">4000</option>
+                                <option value="4500">4500</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="width">Szerokość (mm)</label>
+                            <select id="width">
+                                <option value="3000">3000</option>
+                                <option value="4000">4000</option>
+                                <option value="5000">5000</option>
+                                <option value="6000">6000</option>
+                                <option value="7000">7000</option>
+                                <option value="8000">8000</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="offer-title">Tytuł oferty (opcjonalnie)</label>
+                            <input type="text" id="offer-title" placeholder="Oferta dla Jana Kowalskiego">
+                        </div>
+                    </div>
+
+                    <div class="row three">
+                        <div class="form-group">
+                            <label for="loan-amount">Kwota finansowania (PLN)</label>
+                            <input type="number" id="loan-amount" min="0" step="100">
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-rate">Oprocentowanie roczne (%)</label>
+                            <input type="number" id="loan-rate" min="0" step="0.01" placeholder="np. 9.5">
+                        </div>
+                        <div class="form-group">
+                            <label for="loan-months">Okres kredytu (miesiące)</label>
+                            <input type="number" id="loan-months" min="0" step="1" placeholder="np. 60">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="project-notes">Uwagi / dodatkowe informacje</label>
+                        <textarea id="project-notes" rows="4" placeholder="Dodaj informacje o terminie realizacji, dodatkowych usługach itp."></textarea>
+                    </div>
+
+                    <div class="history-actions">
+                        <button type="button" class="btn-secondary" id="calculate-btn">Przelicz ofertę</button>
+                        <button type="button" class="btn-primary" id="save-offer" disabled>Zapisz ofertę</button>
+                        <button type="button" class="btn-secondary" id="print-offer" disabled>Drukuj / Zapisz PDF</button>
+                    </div>
+                </form>
+
+                <div id="calculation-message"></div>
+
+                <section id="offer-preview" class="offer-card" hidden>
+                    <div class="price-highlight">
+                        <span>Cena brutto</span>
+                        <h3 id="final-price">0 zł</h3>
+                        <span id="final-price-net">0 zł netto</span>
+                    </div>
+
+                    <div class="loan-info">
+                        <div>Szacowana rata: <strong id="monthly-payment">—</strong></div>
+                        <div class="loan-details">
+                            <span>Kwota finansowania <strong id="loan-summary-amount">—</strong></span>
+                            <span>Oprocentowanie <strong id="loan-summary-rate">—</strong></span>
+                            <span>Okres <strong id="loan-summary-months">—</strong></span>
+                            <span>Łączny koszt <strong id="loan-summary-total">—</strong></span>
+                        </div>
+                    </div>
+
+                    <div id="offer-summary" class="offer-card" style="background:white;"></div>
+                </section>
+            </section>
+        </main>
+
+        <section id="printable-offer">
+            <div style="max-width:900px; margin:0 auto; padding:40px; font-family:'Kumbh Sans',sans-serif; color:#212529;">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px;">
+                    <img src="https://plexiland.nazwa.pl/page/wp-content/uploads/2025/01/PlastifyLogoPelne.png" alt="Plastify" style="max-height:80px;">
+                    <div style="text-align:right;">
+                        <div id="print-offer-title">Oferta Plastify</div>
+                        <div id="print-offer-date"></div>
+                    </div>
+                </div>
+                <div style="background:#f8f9fa; border-radius:18px; padding:24px; margin-bottom:24px; border:1px solid #e9ecef;">
+                    <h2 style="margin-top:0; color:#3a2d7d;">Dane klienta</h2>
+                    <div id="print-client-data" style="display:grid; gap:8px; font-weight:600; color:#495057;"></div>
+                </div>
+                <div style="background:linear-gradient(135deg,#3a2d7d,#5d4ba1); color:white; border-radius:18px; padding:26px; margin-bottom:24px; box-shadow:0 18px 40px rgba(58,45,125,0.35);">
+                    <div style="font-size:1.1rem; opacity:0.9;">Cena brutto</div>
+                    <div id="print-final-price" style="font-size:2.4rem; font-weight:800; margin:4px 0 10px;"></div>
+                    <div id="print-final-price-net" style="font-size:1rem; opacity:0.85;"></div>
+                    <div id="print-loan-payment" style="margin-top:12px; font-weight:700; font-size:1.1rem;"></div>
+                </div>
+                <div style="border-radius:18px; padding:24px; border:1px solid #e9ecef; margin-bottom:24px;">
+                    <h2 style="margin-top:0; color:#3a2d7d;">Parametry zadaszenia</h2>
+                    <div id="print-structure-data" style="display:grid; gap:6px; font-weight:600; color:#495057;"></div>
+                </div>
+                <div style="border-radius:18px; padding:24px; border:1px solid #e9ecef;">
+                    <h2 style="margin-top:0; color:#3a2d7d;">Uwagi</h2>
+                    <p id="print-notes" style="color:#6c757d; font-weight:500; white-space:pre-wrap;"></p>
+                </div>
+                <p style="margin-top:32px; font-size:0.9rem; color:#6c757d;">
+                    * Niniejsza oferta ma charakter informacyjny i nie stanowi oferty w rozumieniu art. 66 §1 Kodeksu Cywilnego. Ważna przez 14 dni od daty wygenerowania.
+                </p>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+const PriceTable = {
+    poliweglan: {
+        2000: {3000: 8600, 4000: 10000, 5000: 12200, 6000: 13400, 7000: 14800, 8000: 18800},
+        2500: {3000: 10200, 4000: 11800, 5000: 14200, 6000: 16600, 7000: 18800, 8000: 23000},
+        3000: {3000: 11800, 4000: 14400, 5000: 16600, 6000: 18600, 7000: 20000, 8000: 25000},
+        3500: {3000: 14000, 4000: 15800, 5000: 18400, 6000: 20600, 7000: 22600, 8000: 27000},
+        4000: {3000: 16200, 4000: 18400, 5000: 20800, 6000: 23400, 7000: 25600, 8000: 28800},
+        4500: {3000: 19000, 4000: 22400, 5000: 24400, 6000: 28000, 7000: 32000, 8000: 36300},
+    },
+    szklo: {
+        2000: {3000: 9000, 4000: 12000, 5000: 14780, 6000: 15580, 7000: 17200, 8000: 21800},
+        2500: {3000: 11800, 4000: 13800, 5000: 16900, 6000: 16800, 7000: 22200, 8000: 27000},
+        3000: {3000: 13800, 4000: 16900, 5000: 20000, 6000: 22600, 7000: 24400, 8000: 30800},
+        3500: {3000: 16200, 4000: 18600, 5000: 21000, 6000: 23200, 7000: 28400, 8000: 35000},
+        4000: {3000: 18900, 4000: 20800, 5000: 24400, 6000: 28400, 7000: 33000, 8000: 39800},
+        4500: {3000: 19800, 4000: 24800, 5000: 28000, 6000: 31600, 7000: 38600, 8000: 43700},
+    }
+};
+
+const nf = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+const nfDetailed = new Intl.NumberFormat('pl-PL', { style: 'currency', currency: 'PLN', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const storagePrefix = 'plastify-app';
+
+const selectors = {
+    authView: document.getElementById('auth-view'),
+    appView: document.getElementById('app-view'),
+    authMessage: document.getElementById('auth-message'),
+    tabs: document.querySelectorAll('.plastify-tab'),
+    loginForm: document.getElementById('login-form'),
+    registerForm: document.getElementById('register-form'),
+    currentUser: document.getElementById('current-user'),
+    logoutBtn: document.getElementById('logout-btn'),
+    offersHistory: document.getElementById('offers-history'),
+    offerForm: document.getElementById('offer-form'),
+    calculateBtn: document.getElementById('calculate-btn'),
+    saveOfferBtn: document.getElementById('save-offer'),
+    printOfferBtn: document.getElementById('print-offer'),
+    calculationMessage: document.getElementById('calculation-message'),
+    offerPreview: document.getElementById('offer-preview'),
+    finalPrice: document.getElementById('final-price'),
+    finalPriceNet: document.getElementById('final-price-net'),
+    monthlyPayment: document.getElementById('monthly-payment'),
+    loanSummaryAmount: document.getElementById('loan-summary-amount'),
+    loanSummaryRate: document.getElementById('loan-summary-rate'),
+    loanSummaryMonths: document.getElementById('loan-summary-months'),
+    loanSummaryTotal: document.getElementById('loan-summary-total'),
+    offerSummary: document.getElementById('offer-summary'),
+    fillLast: document.getElementById('fill-last'),
+    resetForm: document.getElementById('reset-form'),
+    printable: {
+        title: document.getElementById('print-offer-title'),
+        date: document.getElementById('print-offer-date'),
+        client: document.getElementById('print-client-data'),
+        price: document.getElementById('print-final-price'),
+        priceNet: document.getElementById('print-final-price-net'),
+        loan: document.getElementById('print-loan-payment'),
+        structure: document.getElementById('print-structure-data'),
+        notes: document.getElementById('print-notes')
+    }
+};
+
+const formFields = {
+    clientName: document.getElementById('client-name'),
+    clientPhone: document.getElementById('client-phone'),
+    clientEmail: document.getElementById('client-email'),
+    clientAddress: document.getElementById('client-address'),
+    projectNotes: document.getElementById('project-notes'),
+    material: document.getElementById('material'),
+    depth: document.getElementById('depth'),
+    width: document.getElementById('width'),
+    roofSize: document.getElementById('roof-size'),
+    offerTitle: document.getElementById('offer-title'),
+    loanAmount: document.getElementById('loan-amount'),
+    loanRate: document.getElementById('loan-rate'),
+    loanMonths: document.getElementById('loan-months')
+};
+
+const Auth = {
+    async hashPassword(password) {
+        const encoded = new TextEncoder().encode(password);
+        const digest = await crypto.subtle.digest('SHA-256', encoded);
+        return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
+    },
+
+    getUsers() {
+        return JSON.parse(localStorage.getItem(`${storagePrefix}-users`) || '{}');
+    },
+
+    saveUsers(users) {
+        localStorage.setItem(`${storagePrefix}-users`, JSON.stringify(users));
+    },
+
+    async register(username, password) {
+        const users = this.getUsers();
+        if (users[username]) {
+            throw new Error('Użytkownik o podanym loginie już istnieje.');
+        }
+        const hash = await this.hashPassword(password);
+        users[username] = { password: hash };
+        this.saveUsers(users);
+    },
+
+    async login(username, password) {
+        const users = this.getUsers();
+        if (!users[username]) {
+            throw new Error('Nieprawidłowy login lub hasło.');
+        }
+        const hash = await this.hashPassword(password);
+        if (users[username].password !== hash) {
+            throw new Error('Nieprawidłowy login lub hasło.');
+        }
+        sessionStorage.setItem(`${storagePrefix}-session`, username);
+        return username;
+    },
+
+    logout() {
+        sessionStorage.removeItem(`${storagePrefix}-session`);
+    },
+
+    getCurrentUser() {
+        return sessionStorage.getItem(`${storagePrefix}-session`);
+    }
+};
+
+function showAuthMessage(message, type = 'error') {
+    selectors.authMessage.innerHTML = `<div class="${type === 'error' ? 'error' : 'success'}">${message}</div>`;
+}
+
+function clearAuthMessage() {
+    selectors.authMessage.innerHTML = '';
+}
+
+selectors.tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+        selectors.tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        const mode = tab.dataset.tab;
+        selectors.loginForm.hidden = mode !== 'login';
+        selectors.registerForm.hidden = mode !== 'register';
+        clearAuthMessage();
+    });
+});
+
+selectors.loginForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearAuthMessage();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    try {
+        await Auth.login(username, password);
+        loadApp();
+    } catch (err) {
+        showAuthMessage(err.message);
+    }
+});
+
+selectors.registerForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    clearAuthMessage();
+    const username = document.getElementById('register-username').value.trim();
+    const password = document.getElementById('register-password').value;
+    const confirm = document.getElementById('register-password-confirm').value;
+
+    if (!username || !password) {
+        showAuthMessage('Uzupełnij wszystkie pola.');
+        return;
+    }
+    if (password !== confirm) {
+        showAuthMessage('Hasła nie są identyczne.');
+        return;
+    }
+
+    try {
+        await Auth.register(username, password);
+        showAuthMessage('Konto zostało utworzone. Możesz się zalogować.', 'success');
+        selectors.tabs.forEach(t => t.classList.toggle('active'));
+        selectors.loginForm.hidden = false;
+        selectors.registerForm.hidden = true;
+    } catch (err) {
+        showAuthMessage(err.message);
+    }
+});
+
+selectors.logoutBtn.addEventListener('click', () => {
+    Auth.logout();
+    selectors.appView.hidden = true;
+    selectors.authView.hidden = false;
+    selectors.offerForm.reset();
+    selectors.offerPreview.hidden = true;
+    selectors.saveOfferBtn.disabled = true;
+    selectors.printOfferBtn.disabled = true;
+    selectors.offersHistory.innerHTML = '<p class="empty-state">Brak zapisanych ofert</p>';
+});
+
+function loadOffers(username) {
+    const offers = getUserOffers(username);
+    if (!offers.length) {
+        selectors.offersHistory.innerHTML = '<p class="empty-state">Brak zapisanych ofert</p>';
+        return;
+    }
+
+    selectors.offersHistory.innerHTML = offers.map((offer, index) => `
+        <article class="history-item">
+            <div class="history-item-header">
+                <h4>${offer.offerTitle || `Oferta ${index + 1}`}</h4>
+                <small>${new Date(offer.timestamp).toLocaleString('pl-PL')}</small>
+            </div>
+            <div style="display:grid; gap:6px; color:var(--gray-700); font-weight:600;">
+                <span>Klient: <strong>${offer.clientName}</strong></span>
+                <span>Materiał: <strong>${offer.material === 'poliweglan' ? 'Poliwęglan' : 'Szkło'}</strong></span>
+                <span>Wymiary: <strong>${offer.width} × ${offer.depth} mm</strong></span>
+                <span>Cena brutto: <strong>${nf.format(calculatePrice(offer.material, offer.depth, offer.width) * 1.23)}</strong></span>
+            </div>
+            <div class="history-actions">
+                <button class="btn-secondary" data-open="${index}">Otwórz</button>
+                <button class="btn-danger" data-remove="${index}">Usuń</button>
+            </div>
+        </article>
+    `).join('');
+
+    selectors.offersHistory.querySelectorAll('[data-open]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const offer = offers[Number(btn.dataset.open)];
+            populateForm(offer);
+            showOffer(offer);
+            showMessage('Załadowano zapisaną ofertę.', 'success');
+        });
+    });
+
+    selectors.offersHistory.querySelectorAll('[data-remove]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const index = Number(btn.dataset.remove);
+            offers.splice(index, 1);
+            saveUserOffers(username, offers);
+            loadOffers(username);
+        });
+    });
+}
+
+function getUserOffers(username) {
+    return JSON.parse(localStorage.getItem(`${storagePrefix}-offers-${username}`) || '[]');
+}
+
+function saveUserOffers(username, offers) {
+    localStorage.setItem(`${storagePrefix}-offers-${username}`, JSON.stringify(offers));
+}
+
+function populateForm(values) {
+    Object.entries(formFields).forEach(([key, field]) => {
+        if (values[key] !== undefined && values[key] !== null) {
+            field.value = values[key];
+        }
+    });
+}
+
+function formValues() {
+    return {
+        clientName: formFields.clientName.value.trim(),
+        clientPhone: formFields.clientPhone.value.trim(),
+        clientEmail: formFields.clientEmail.value.trim(),
+        clientAddress: formFields.clientAddress.value.trim(),
+        projectNotes: formFields.projectNotes.value.trim(),
+        material: formFields.material.value,
+        depth: formFields.depth.value,
+        width: formFields.width.value,
+        roofSize: formFields.roofSize.value,
+        offerTitle: formFields.offerTitle.value.trim(),
+        loanAmount: Number(formFields.loanAmount.value),
+        loanRate: Number(formFields.loanRate.value),
+        loanMonths: Number(formFields.loanMonths.value)
+    };
+}
+
+function calculatePrice(material, depth, width) {
+    const group = PriceTable[material];
+    if (!group || !group[depth] || !group[depth][width]) {
+        return null;
+    }
+    return group[depth][width];
+}
+
+function calculateLoan(amount, rate, months) {
+    if (!amount || !rate || !months) {
+        return { monthly: 0, total: 0 };
+    }
+    const monthlyRate = rate / 100 / 12;
+    if (monthlyRate === 0) {
+        return { monthly: amount / months, total: amount };
+    }
+    const factor = Math.pow(1 + monthlyRate, months);
+    const monthly = amount * (monthlyRate * factor) / (factor - 1);
+    return { monthly, total: monthly * months };
+}
+
+function validateForm(values) {
+    const errors = [];
+    if (!values.clientName) errors.push('Podaj imię i nazwisko klienta.');
+    if (!values.clientPhone) errors.push('Podaj numer telefonu.');
+    if (!values.clientEmail) errors.push('Podaj adres e-mail.');
+    if (!values.clientAddress) errors.push('Podaj adres inwestycji.');
+    if (!calculatePrice(values.material, values.depth, values.width)) errors.push('Brak ceny dla wybranych parametrów.');
+    return errors;
+}
+
+function showMessage(message, type = 'success') {
+    selectors.calculationMessage.innerHTML = `<div class="${type}">${message}</div>`;
+}
+
+function clearMessage() {
+    selectors.calculationMessage.innerHTML = '';
+}
+
+function showOffer(offer) {
+    const priceNet = calculatePrice(offer.material, offer.depth, offer.width);
+    if (priceNet === null) {
+        showMessage('Nie znaleziono ceny dla podanych parametrów.', 'error');
+        return;
+    }
+
+    const priceGross = priceNet * 1.23;
+    selectors.finalPrice.textContent = nf.format(priceGross);
+    selectors.finalPriceNet.textContent = `${nf.format(priceNet)} netto`;
+
+    const amount = offer.loanAmount || priceGross;
+    const rate = offer.loanRate || 0;
+    const months = offer.loanMonths || 0;
+    const loan = calculateLoan(amount, rate, months);
+    selectors.monthlyPayment.textContent = loan.monthly ? nfDetailed.format(loan.monthly) : '—';
+    selectors.loanSummaryAmount.textContent = amount ? nfDetailed.format(amount) : '—';
+    selectors.loanSummaryRate.textContent = rate ? `${rate.toFixed(2)}%` : '—';
+    selectors.loanSummaryMonths.textContent = months ? `${months} miesięcy` : '—';
+    selectors.loanSummaryTotal.textContent = loan.total ? nfDetailed.format(loan.total) : '—';
+
+    selectors.offerSummary.innerHTML = `
+        <div><strong>Klient:</strong> ${offer.clientName}</div>
+        <div><strong>Adres:</strong> ${offer.clientAddress}</div>
+        <div><strong>Telefon:</strong> ${offer.clientPhone}</div>
+        <div><strong>E-mail:</strong> ${offer.clientEmail}</div>
+        <div><strong>Materiał:</strong> ${offer.material === 'poliweglan' ? 'Poliwęglan komorowy' : 'Szkło'}</div>
+        <div><strong>Wymiary:</strong> ${offer.width} × ${offer.depth} mm</div>
+        <div><strong>Powierzchnia:</strong> ${offer.roofSize ? offer.roofSize + ' m²' : '—'}</div>
+        <div><strong>Uwagi:</strong> ${offer.projectNotes ? offer.projectNotes : '—'}</div>
+    `;
+
+    selectors.offerPreview.hidden = false;
+    selectors.saveOfferBtn.disabled = false;
+    selectors.printOfferBtn.disabled = false;
+    updatePrintable(offer, priceNet, priceGross, loan);
+}
+
+function updatePrintable(offer, priceNet, priceGross, loan) {
+    const title = offer.offerTitle || `Oferta ${offer.clientName}`;
+    selectors.printable.title.textContent = title;
+    selectors.printable.date.textContent = new Date().toLocaleString('pl-PL');
+    selectors.printable.client.innerHTML = `
+        <div>Imię i nazwisko: <strong>${offer.clientName}</strong></div>
+        <div>Telefon: <strong>${offer.clientPhone}</strong></div>
+        <div>E-mail: <strong>${offer.clientEmail}</strong></div>
+        <div>Adres: <strong>${offer.clientAddress}</strong></div>
+    `;
+    selectors.printable.price.textContent = nf.format(priceGross);
+    selectors.printable.priceNet.textContent = `${nf.format(priceNet)} netto`;
+    selectors.printable.loan.textContent = loan.monthly ? `Szacowana rata: ${nfDetailed.format(loan.monthly)} (okres ${offer.loanMonths || '—'} mies.)` : '';
+    selectors.printable.structure.innerHTML = `
+        <div>Materiał pokrycia: <strong>${offer.material === 'poliweglan' ? 'Poliwęglan komorowy' : 'Szkło'}</strong></div>
+        <div>Wymiary: <strong>${offer.width} × ${offer.depth} mm</strong></div>
+        <div>Powierzchnia: <strong>${offer.roofSize ? offer.roofSize + ' m²' : '—'}</strong></div>
+    `;
+    selectors.printable.notes.textContent = offer.projectNotes || 'Brak dodatkowych informacji.';
+}
+
+selectors.calculateBtn.addEventListener('click', () => {
+    clearMessage();
+    const values = formValues();
+    const errors = validateForm(values);
+    if (errors.length) {
+        showMessage(errors.join('<br>'), 'error');
+        return;
+    }
+
+    if (!values.loanAmount) {
+        const priceNet = calculatePrice(values.material, values.depth, values.width);
+        values.loanAmount = priceNet ? priceNet * 1.23 : null;
+        formFields.loanAmount.value = values.loanAmount ? Math.round(values.loanAmount) : '';
+    }
+
+    showOffer(values);
+    showMessage('Oferta została przeliczona.', 'success');
+    saveDraft(values);
+});
+
+selectors.saveOfferBtn.addEventListener('click', () => {
+    const username = Auth.getCurrentUser();
+    if (!username) return;
+    const values = formValues();
+    const errors = validateForm(values);
+    if (errors.length) {
+        showMessage(errors.join('<br>'), 'error');
+        return;
+    }
+
+    const offers = getUserOffers(username);
+    offers.unshift({ ...values, timestamp: Date.now() });
+    saveUserOffers(username, offers);
+    loadOffers(username);
+    showMessage('Oferta została zapisana.', 'success');
+});
+
+selectors.printOfferBtn.addEventListener('click', () => {
+    window.print();
+});
+
+selectors.resetForm.addEventListener('click', () => {
+    selectors.offerForm.reset();
+    selectors.offerPreview.hidden = true;
+    selectors.saveOfferBtn.disabled = true;
+    selectors.printOfferBtn.disabled = true;
+    clearMessage();
+});
+
+selectors.fillLast.addEventListener('click', () => {
+    const username = Auth.getCurrentUser();
+    if (!username) return;
+    const draft = loadDraft(username);
+    if (draft) {
+        populateForm(draft);
+        showMessage('Wczytano ostatnio edytowane dane.', 'success');
+    } else {
+        showMessage('Brak zapisanych danych roboczych.', 'error');
+    }
+});
+
+function saveDraft(values) {
+    const username = Auth.getCurrentUser();
+    if (!username) return;
+    localStorage.setItem(`${storagePrefix}-draft-${username}`, JSON.stringify(values));
+}
+
+function loadDraft(username) {
+    const data = localStorage.getItem(`${storagePrefix}-draft-${username}`);
+    return data ? JSON.parse(data) : null;
+}
+
+function restoreDraft(username) {
+    const draft = loadDraft(username);
+    if (draft) {
+        populateForm(draft);
+    }
+}
+
+function loadApp() {
+    const username = Auth.getCurrentUser();
+    if (!username) return;
+    selectors.authView.hidden = true;
+    selectors.appView.hidden = false;
+    selectors.currentUser.textContent = username;
+    loadOffers(username);
+    restoreDraft(username);
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+    const user = Auth.getCurrentUser();
+    if (user) {
+        loadApp();
+    } else {
+        selectors.appView.hidden = true;
+        selectors.authView.hidden = false;
+    }
+});
+</script>
